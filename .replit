@@ -1,0 +1,22 @@
+entrypoint = "main.py"
+modules = ["python-3.11"]
+
+[env]
+PORT = "8000"
+
+[run]
+command = "uvicorn main:app --host=0.0.0.0 --port=8000"
+
+[[ports]]
+localPort = 3000
+externalPort = 3000
+
+[[ports]]
+localPort = 8000
+externalPort = 80
+
+[nix]
+packages = ["glibcLocales"]
+
+[deployment]
+deploymentTarget = "cloudrun"
